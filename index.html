@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>우주 청소부 고양이 | Cosmic Cat Janitor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Jua&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome for cute icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Background Stars / Particles -->
+    <div id="stars-container"></div>
+
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fa-solid fa-cat"></i> YOONJIN CAT
+            </div>
+            <ul class="nav-links">
+                <li><a href="#about">세계관</a></li>
+                <li><a href="#features">특징</a></li>
+                <li><a href="#rank">츄르 랭킹</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero">
+            <div class="hero-content">
+                <span class="badge">Meow in Space! ✨</span>
+                <h1>우주의 평화는<br><span class="highlight">젤리 발바닥</span>에 달렸다!</h1>
+                <p>가장 매력적이고 귀여운 우주 청소부 고양이가 되어<br>우주 쓰레기를 치우고 최고의 캣타워를 건설하세요!</p>
+                <div class="cta-group">
+                    <button class="btn-primary">
+                        <i class="fa-solid fa-rocket"></i> 지금 플레이하기
+                    </button>
+                    <button class="btn-secondary">
+                        <i class="fa-solid fa-play"></i> 트레일러 보기
+                    </button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="floating-bubble"></div>
+                <!-- The generated image will be placed here -->
+                <img src="space_cat_hero.png" alt="Cute Space Cat Hero" class="cat-mascot">
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about">
+            <div class="section-tag"><i class="fa-solid fa-paw"></i> 스토리</div>
+            <h2>야옹! 여기가 바로 우주다냥!</h2>
+            <div class="about-grid">
+                <div class="about-card">
+                    <div class="icon-wrap"><i class="fa-solid fa-meteor"></i></div>
+                    <h3>위험천만 우주 쓰레기</h3>
+                    <p>인간들이 버리고 간 우주 쓰레기로 인해 외계 캣닢 생태계가 위협받고 있어요. 우리의 청소기가 필요합니다!</p>
+                </div>
+                <div class="about-card">
+                    <div class="icon-wrap"><i class="fa-solid fa-fish"></i></div>
+                    <h3>맛있는 보상</h3>
+                    <p>쓰레기를 치울 때마다 반짝이는 우주 코인을 획득하세요. 이 코인으로 최고급 프리미엄 츄르를 살 수 있답니다!</p>
+                </div>
+                <div class="about-card">
+                    <div class="icon-wrap"><i class="fa-solid fa-gem"></i></div>
+                    <h3>은하계 최고의 고양이</h3>
+                    <p>여러 행성을 돌며 임무를 완수하고 은하계에서 가장 위대한 우주 청소부로 역사에 발도장을 남기세요.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Game Feature Section -->
+        <section id="features" class="features">
+            <h2>다양한 재미 요소</h2>
+            <div class="feature-container">
+                <!-- Interactive elements driven by JS later -->
+                <div class="feature-item glass-panel">
+                    <img src="https://images.unsplash.com/photo-1543852786-1cf6624b9987?q=80&w=400&auto=format&fit=crop" alt="Cat feature" class="feature-img">
+                    <div class="feature-text">
+                        <h3>커스텀 우주선 & 스킨</h3>
+                        <p>삼색이, 치즈, 턱시도 등 내 맘대로 고양이를 꾸미세요!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mini-Game Section -->
+        <section id="minigame" class="minigame-section">
+            <div class="section-tag"><i class="fa-solid fa-gamepad"></i> 미니게임</div>
+            <h2>우주 청소 시뮬레이터 (Beta)</h2>
+            <p class="game-instruction">방향키(또는 마우스 클릭/터치)로 고양이를 움직여 우주 쓰레기를 청소하고, 소행성을 피하세요!</p>
+            
+            <div class="game-container">
+                <canvas id="gameCanvas" width="800" height="500"></canvas>
+                
+                <!-- Game UI Overlay -->
+                <div id="gameUI" class="game-ui">
+                    <div class="score-display">점수: <span id="scoreValue">0</span></div>
+                    <div class="sound-toggle" id="soundToggleBtn"><i class="fa-solid fa-volume-high"></i></div>
+                    <div class="health-display">체력: <span id="healthValue">❤️❤️❤️</span></div>
+                </div>
+
+                <!-- Game Over or Start Screen Overlay -->
+                <div id="screenOverlay" class="screen-overlay">
+                    <h3 id="overlayTitle">우주 청소 준비 완료냥?</h3>
+                    <p id="overlayText">스페이스바를 누르거나 화면을 클릭하여 시작하세요.</p>
+                    
+                    <div id="gameOverPanel" class="hidden">
+                        <p id="finalScoreDisplay">최종 점수: <span>0</span></p>
+                        <p id="survivalTimeDisplay">생존 시간: <span>0</span>초</p>
+                        <div class="record-input-group">
+                            <input type="text" id="playerNameInput" placeholder="당신의 이름을 남겨주세요!" maxlength="10">
+                            <button id="saveRecordBtn" class="btn-secondary small-btn">기록 저장</button>
+                        </div>
+                    </div>
+
+                    <button id="startGameBtn" class="btn-primary">시작하기</button>
+                    
+                    <!-- Leaderboard Display within Game -->
+                    <div id="leaderboardArea" class="leaderboard-area">
+                        <h4>🏆 명예의 전당 🏆</h4>
+                        <ul id="leaderboardList">
+                            <!-- JS will populate this -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action Footer -->
+        <section class="bottom-cta">
+            <h2>준비되셨나요, 선장님?</h2>
+            <p>지금 바로 우주선에 탑승하세요!</p>
+            <button class="btn-primary large-btn" onclick="document.getElementById('startGameBtn').click(); window.scrollTo({top: document.getElementById('minigame').offsetTop, behavior: 'smooth'});"><i class="fa-solid fa-gamepad"></i> 전체화면으로 게임 시작</button>
+        </section>
+
+        <!-- Global Leaderboard (Churu Ranking) -->
+        <section id="rank" class="rank-section">
+            <div class="section-tag"><i class="fa-solid fa-medal"></i> 츄르 랭킹 (Global)</div>
+            <h2>은하계 최고의 청소부들</h2>
+            <p class="rank-desc">우주 쓰레기를 가장 많이 치운 영웅 호걸 고양이들의 명예의 전당입니다.</p>
+            
+            <div class="global-leaderboard-container">
+                <ol id="globalLeaderboardList" class="global-rank-list">
+                    <!-- JS will populate this -->
+                    <li class="empty-rank">데이터를 불러오는 중입니다...</li>
+                </ol>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="logo"><i class="fa-solid fa-cat"></i> YOONJIN CAT</div>
+            <p>&copy; 2026 YOONJIN CAT Studios. All rights reserved.</p>
+            <div class="socials">
+                <i class="fa-brands fa-twitter"></i>
+                <i class="fa-brands fa-discord"></i>
+                <i class="fa-brands fa-instagram"></i>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="sound.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
